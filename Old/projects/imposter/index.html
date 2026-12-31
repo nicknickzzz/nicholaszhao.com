@@ -1,0 +1,96 @@
+<html>
+
+  <head>
+    <title>Find the imposter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+  </head>
+
+      <!--  Exercises
+        Exercise 1: Show all the players on the page.
+        Exercise 2: Get the image of the clicked player.
+        Exercise 3: Find the imposter from the given players.
+        Exercise 4: Remove the player if it's not an imposter.
+      -->
+
+  <body>
+
+    <h1>Find the imposter</h1>
+
+    <div id="game">
+      
+    </div>
+    
+    <script>
+    
+      
+      var playerList = [
+        'red.png',
+        'blue.png',
+        'green.png',
+        'yellow.png',
+        'orange.png',
+        'pink.png'
+      ];
+      for (var player of playerList) {
+        var image = "<img src=" + player + ">"
+        $('#game').append(image);
+      }
+      var total = playerList.length;
+      var lastIndex = total - 1;
+      var randomNum = Math.random()*lastIndex;
+      var index = Math.round(randomNum);
+      var randomValue = playerList[index];
+     var imposter = randomValue;
+      
+      function guess(parameter) {
+        var clickedPlayer = parameter.currentTarget;
+        var clickedImage = $(clickedPlayer).attr('src');
+        console.log(clickedImage)
+        if(imposter == clickedImage) {
+          $('#game').html('<h3>Good Job you found the imposter!</h3>');
+        } else {
+          alert('Not an imposter, keep looking')
+          $(clickedPlayer).remove()
+        }
+      }
+      $('img').click(guess);
+      
+      
+      
+      var remainingPlayers = $('img').length;
+      if (remainingPlayers == 3) {
+        alert('You failed to find the imposter better luck next time')
+        $('#game').html('<h3>You lost :(</h3>');
+      }
+    </script>
+
+  </body>
+
+</html>
+
+<!--
+  Homework 1: Select a random imposter from the array.
+  In file game.html,
+  Inside the script tag,
+   - Get the total number of players in the array playersList 
+   - Save it in a variable called totalPlayers.
+   - Multiply totalPlayers with Math.random() to generate a random number between 0 and totalPlayers.
+   - Save the above random number in a variable randomNum.
+   - Convert the randomNum to a round number to get the imposter index.
+   - Use above index to get a random player from the array playersList.
+
+  Homework 2: Game over if there are only three remaining players.
+  In file game.html,
+  In guess(), inside the else statement,
+   - Get all the remaining players using img tag as selector.
+   - Get the total number of  remaining players using the length property.
+   - Save the above in a variable called remainingPlayers
+   - Add an if statement to check if the value of remainingPlayers is equal to 3.
+   - Inside if,
+      - Add an alert statement, with some text like You were not able to find the imposter.
+      - Add an h3 heading with some text You lost inside div with id #game using html() function.
+-->

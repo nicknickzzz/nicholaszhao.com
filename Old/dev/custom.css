@@ -1,0 +1,36 @@
+/* Move down content because we have a fixed navbar that is 50px tall */
+body {
+  padding-top: 50px;
+  padding-bottom: 20px;
+}
+
+.jumbotron {
+	padding-top: 100px;
+	padding-bottom: 50px;
+	text-align: center;
+	background-image: url('../images/nyc.jpg');
+}
+
+.carousel-inner h1 {
+	font-size: 50px;
+	font-weight: bold;
+}
+
+.logo {
+	padding-top: 50px;
+	padding-bottom: 0px;
+}
+
+.col-md-4 p {
+	text-align: left;
+	padding-bottom: 0px;
+}
+
+.col-md-4 {
+	padding-top: 25px;
+	padding-bottom: 50px;
+}
+
+.btn {
+	font-size: 20px;
+}

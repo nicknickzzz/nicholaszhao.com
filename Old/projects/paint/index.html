@@ -1,0 +1,120 @@
+<html>
+  <head>
+    <title>Paint</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato&family=Nosifer&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <!--  Exercises
+    Exercise 1: Add the paint boxes in the canvas.
+    Exercise 2: Paint the box on click.
+    Exercise 3: Add a color picker in your app.
+    Exercise 4: Change the selected color from color input.
+
+    Bonus 1: Change the border color while painting.
+    Bonus 2: Show the value of the selected color.
+  
+  -->
+
+  <body>
+    
+    <div id="color-preview"></div>
+    <img src="brush.png" />
+    <h1 id="heading">Paint App</h1>
+    <input type="color" id="color-picker" />
+    <div id="canvas"></div>
+    <button id="clear-button">Clear All</button>
+    <script>
+      
+      var preview = document.getElementById("color-preview")
+      
+      function moveColor(pointer) {
+        preview.style.top = pointer.clientY;
+        preview.style.left = pointer.clientX;
+      }
+      document.onmousemove = moveColor;
+      
+      function emptyCanvas() {
+        var allBoxes = document.getElementsByClassName("box");
+        for (var box of allBoxes) {
+          box.style.backgroundColor = "white";
+        }
+      }
+
+      var clearButton = document.getElementById("clear-button");
+      clearButton.onclick = emptyCanvas;
+      
+      var canvas = document.getElementById("canvas");
+      var box = "<div class='box'></div>";
+      canvas.innerHTML = box.repeat(250);
+      var selectedColor = "black";
+      preview.style.backgroundColor = selectedColor;
+
+      function paint(pointer) {
+        var clickedBox = pointer.currentTarget;
+        clickedBox.style.backgroundColor = selectedColor;
+      }
+
+      var allBoxes = document.getElementsByClassName("box");
+      for (box of allBoxes) {
+        box.onclick = paint;
+      }
+      var colorInput = document.getElementById("color-picker");
+
+      function changeColor() {
+        selectedColor = colorInput.value;
+        preview.style.backgroundColor = selectedColor;
+      }
+      colorInput.onchange = changeColor;
+    </script>
+  </body>
+</html>
+
+<!--
+  Homework 1: Add a clear button.
+  In file paint.html,
+  Before the .canvas div,
+  - Add a button tag with id clear-button.
+  - Give this button a label like Clear all.
+  Inside the script tag,
+  - Using getElementById, get the above button with id clear-button.
+  - Save the above value in a variable clearButton.
+
+  Inside the script tag,
+  - Create a new function named emptyCanvas.
+  - Call this function when clicked on button saved in clearButton
+  Inside emptyCanvas(),
+  - Add a for loop to go through all paint boxes in array allBoxes.
+  Inside the for loop,
+  - Change the background color of each box to white.
+  - And change the border color to lightgrey.
+
+  Homework 2: Show the selected color with the cursor.
+  In file paint.html,
+  Inside body tag,
+  - Add a div with id color-preview.
+  In file style.css,
+  Style the above div as following:
+  - Set its width & height to 10px.
+  - Give it a border of 1px solid black.
+  - Give it a margin of 15px.
+  - Set its position to absolute.
+
+  In file paint.html,
+  Inside script tag,
+  - Get the div with id color-preview and save it in variable preview.
+  Inside changeColor(),
+  - Set the backgroundColor of preview to the value in selectedColor.
+
+  Inside script tag,
+  - Create a new function move with one parameter for the pointer object.
+  - Call this function when we move the mouse pointer anywhere on our page.
+  Inside move(),
+  - Set the top position of preview to the value in pointer.clientY.
+  - Set the left position of preview to the value in pointer.clientX.
+
+-->

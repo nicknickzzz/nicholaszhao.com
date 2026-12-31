@@ -1,0 +1,61 @@
+body {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-image: url('bg.jpg');
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+}
+
+h1 {
+  font-size: 54px;
+  font-weight: normal;
+  font-family: 'Nosifer', cursive;
+  margin-top: 0px;
+  color: rgb(153,84,42);
+}
+
+img {
+  width: 64px;
+  margin-top: 50px;
+}
+
+#canvas {
+  width: 850px;
+  margin: auto;
+  margin-top: 40px;
+  background-color: white;
+}
+
+.box {
+  width: 30px;
+  height: 30px;
+  border: 2px dashed lightgrey;
+  display: inline-block;
+}
+
+#color-picker {
+  margin: auto;
+}
+
+.color {
+  width: 30px;
+  height: 30px;
+  display: inline-block;
+  margin: 5px;
+}
+
+#color-preview {
+  width: 10px;
+  height: 10px;
+  border: 1px solid black;
+  margin: 15px;
+  position: absolute;
+}
+
+
+
+
+
+
+
+
